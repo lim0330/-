@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>株式会社Lim｜動画編集スクール × Webマーケティング</title>
+  <meta name="description" content="株式会社Limは、動画編集スクール運営とWebマーケティング支援、経営コンサルティングを通じて、個人とブランドの成長を共創する会社です。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink: #d96a8a;
+      --pink-light: #fbeef2;
+      --pink-soft: #f6dde4;
+      --pink-deep: #a84765;
+      --gold: #c9a96e;
+      --bg: #ffffff;
+      --bg-soft: #fafafa;
+      --text: #2a2a2a;
+      --text-muted: #6b6b6b;
+      --text-light: #9a9a9a;
+      --border: rgba(217,106,138,0.18);
+      --border-soft: rgba(0,0,0,0.06);
+      --shadow-sm: 0 2px 12px rgba(217,106,138,0.06);
+      --shadow-md: 0 8px 32px rgba(217,106,138,0.10);
+      --shadow-lg: 0 16px 48px rgba(217,106,138,0.14);
+      --radius: 14px;
+      --radius-lg: 24px;
+      --serif: 'Cormorant Garamond', serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== HEADER (FIXED) ===== */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text);
+    }
+    .logo::before {
+      content: '';
+      width: 28px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--pink) 0%, var(--gold) 100%);
+      display: inline-block;
+    }
+    .logo-sub {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.2em;
+      margin-left: 4px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav a {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav a:hover { color: var(--pink); }
+    .nav a::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -6px;
+      width: 0; height: 1px;
+      background: var(--pink);
+      transition: width 0.3s;
+    }
+    .nav a:hover::after { width: 100%; }
+    .nav-cta {
+      padding: 10px 22px;
+      background: var(--pink);
+      color: #fff !important;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      transition: all 0.2s;
+    }
+    .nav-cta:hover {
+      background: var(--pink-deep);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(217,106,138,0.35);
+    }
+    .nav-cta::after { display: none; }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-toggle span {
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      transition: all 0.3s;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      padding: 180px 0 120px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #fff 0%, var(--pink-light) 100%);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -10%; right: -15%;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(217,106,138,0.18) 0%, transparent 65%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -20%; left: -10%;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(201,169,110,0.12) 0%, transparent 65%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 0 24px;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-family: var(--serif);
+      font-size: 14px;
+      letter-spacing: 0.3em;
+      color: var(--pink);
+      margin-bottom: 28px;
+      padding: 6px 20px;
+      border: 1px solid var(--pink);
+      border-radius: 100px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 6.5vw, 68px);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.3;
+      margin-bottom: 32px;
+      color: var(--text);
+    }
+    .hero h1 .accent {
+      color: var(--pink);
+      position: relative;
+      display: inline-block;
+    }
+    .hero h1 .accent::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 8px;
+      background: rgba(217,106,138,0.18);
+      z-index: -1;
+    }
+    .hero p.lead {
+      font-size: clamp(15px, 1.6vw, 18px);
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 48px;
+      line-height: 2;
+    }
+    .hero-cta {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 36px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      transition: all 0.25s;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink) 0%, var(--pink-deep) 100%);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(217,106,138,0.32);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(217,106,138,0.42);
+    }
+    .btn-secondary {
+      background: #fff;
+      color: var(--pink-deep);
+      border: 1px solid var(--pink);
+    }
+    .btn-secondary:hover {
+      background: var(--pink-light);
+      transform: translateY(-2px);
+    }
+    .btn .arrow {
+      transition: transform 0.25s;
+    }
+    .btn:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    /* ===== SECTION COMMON ===== */
+    section {
+      padding: clamp(80px, 12vw, 140px) 0;
+      position: relative;
+    }
+    .section-label {
+      font-family: var(--serif);
+      font-size: 14px;
+      letter-spacing: 0.4em;
+      color: var(--pink);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      display: block;
+      text-align: center;
+    }
+    .section-title {
+      font-size: clamp(28px, 4.5vw, 42px);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-align: center;
+      margin-bottom: 24px;
+      line-height: 1.4;
+    }
+    .section-title .accent { color: var(--pink); }
+    .section-desc {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 64px;
+      font-size: 15px;
+      line-height: 2;
+    }
+
+    /* ===== ABOUT ===== */
+    .about {
+      background: var(--bg);
+    }
+    .about-quote {
+      max-width: 760px;
+      margin: 0 auto 80px;
+      text-align: center;
+      padding: 0 24px;
+    }
+    .about-quote p {
+      font-family: var(--serif);
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 500;
+      line-height: 1.8;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+    .about-quote .jp {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: clamp(20px, 2.6vw, 28px);
+      font-weight: 700;
+      margin-top: 12px;
+      color: var(--pink-deep);
+    }
+    .values {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .value-card {
+      text-align: center;
+      padding: 40px 24px;
+    }
+    .value-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink-light) 0%, var(--pink-soft) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--pink-deep);
+    }
+    .value-num {
+      font-family: var(--serif);
+      font-size: 14px;
+      letter-spacing: 0.3em;
+      color: var(--pink);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .value-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: 0.06em;
+    }
+    .value-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.9;
+    }
+
+    /* ===== SERVICE ===== */
+    .service {
+      background: var(--pink-light);
+      position: relative;
+      overflow: hidden;
+    }
+    .service::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(217,106,138,0.10) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      position: relative;
+      z-index: 2;
+    }
+    .service-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 48px 32px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--pink) 0%, var(--gold) 100%);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+    .service-card-num {
+      font-family: var(--serif);
+      font-size: 60px;
+      font-weight: 500;
+      color: var(--pink-soft);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .service-card-en {
+      font-family: var(--serif);
+      font-size: 13px;
+      letter-spacing: 0.3em;
+      color: var(--pink);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .service-card h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+    }
+    .service-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.9;
+    }
+
+    /* ===== SERVICE DETAIL ===== */
+    .service-detail {
+      background: var(--bg);
+    }
+    .detail-block {
+      max-width: 1000px;
+      margin: 0 auto 80px;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .detail-block:last-child { margin-bottom: 0; }
+    .detail-side {
+      position: sticky;
+      top: 120px;
+    }
+    .detail-num {
+      font-family: var(--serif);
+      font-size: 14px;
+      letter-spacing: 0.3em;
+      color: var(--pink);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .detail-side h3 {
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 16px;
+      line-height: 1.4;
+      letter-spacing: 0.04em;
+    }
+    .detail-tagline {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+    .detail-content {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .detail-row {
+      background: var(--bg-soft);
+      border-left: 3px solid var(--pink);
+      border-radius: 4px 12px 12px 4px;
+      padding: 24px 28px;
+    }
+    .detail-row-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--pink);
+      margin-bottom: 8px;
+    }
+    .detail-row-text {
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.9;
+    }
+    .detail-row-text ul {
+      list-style: none;
+      padding: 0;
+    }
+    .detail-row-text li {
+      padding-left: 20px;
+      position: relative;
+      margin-bottom: 6px;
+    }
+    .detail-row-text li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 12px;
+      width: 8px; height: 1px;
+      background: var(--pink);
+    }
+
+    /* ===== WORKS ===== */
+    .works {
+      background: linear-gradient(180deg, var(--pink-light) 0%, #fff 100%);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto 96px;
+    }
+    .stat-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+    .stat-num {
+      font-family: var(--serif);
+      font-size: clamp(40px, 5vw, 56px);
+      font-weight: 600;
+      color: var(--pink);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-num .unit {
+      font-size: 18px;
+      margin-left: 4px;
+      color: var(--pink-deep);
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      font-weight: 500;
+    }
+    .voices-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .voice-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+      position: relative;
+    }
+    .voice-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .voice-quote {
+      font-family: var(--serif);
+      font-size: 48px;
+      color: var(--pink-soft);
+      line-height: 1;
+      position: absolute;
+      top: 16px; right: 20px;
+    }
+    .voice-text {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.9;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 2;
+    }
+    .voice-meta {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .voice-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink) 0%, var(--gold) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .voice-info {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .voice-info strong {
+      display: block;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    /* ===== COMPANY ===== */
+    .company {
+      background: var(--bg);
+    }
+    .company-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      max-width: 1100px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .info-table tr {
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .info-table tr:first-child { border-top: 1px solid var(--border-soft); }
+    .info-table th {
+      width: 130px;
+      padding: 22px 16px 22px 0;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--pink-deep);
+      vertical-align: top;
+    }
+    .info-table td {
+      padding: 22px 0;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.9;
+    }
+    .map-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+    }
+    .map-wrap iframe {
+      width: 100%; height: 100%;
+      border: 0;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact {
+      background: linear-gradient(180deg, #fff 0%, var(--pink-light) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .contact::before {
+      content: '';
+      position: absolute;
+      bottom: -200px; left: -100px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(217,106,138,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .contact-form {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #fff;
+      padding: clamp(32px, 5vw, 56px);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      position: relative;
+      z-index: 2;
+    }
+    .form-group {
+      margin-bottom: 24px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .form-group label .req {
+      color: var(--pink);
+      font-size: 11px;
+      margin-left: 6px;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--bg-soft);
+      transition: all 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--pink);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(217,106,138,0.10);
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 140px;
+    }
+    .form-submit {
+      text-align: center;
+      margin-top: 32px;
+    }
+    .form-submit .btn {
+      min-width: 280px;
+      padding: 18px 40px;
+      font-size: 15px;
+    }
+    .form-note {
+      font-size: 12px;
+      color: var(--text-light);
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      background: #1a1416;
+      color: rgba(255,255,255,0.7);
+      padding: 64px 0 32px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+    }
+    .footer-info p {
+      font-size: 13px;
+      line-height: 1.9;
+      color: rgba(255,255,255,0.6);
+    }
+    .footer-col h4 {
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      color: var(--pink);
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col li {
+      margin-bottom: 10px;
+    }
+    .footer-col a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--pink); }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 24px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 960px) {
+      .nav { gap: 20px; }
+      .nav a:not(.nav-cta) { display: none; }
+      .nav-toggle { display: flex; }
+      .service-grid,
+      .voices-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .detail-block,
+      .company-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .detail-side {
+        position: static;
+      }
+      .footer-inner {
+        grid-template-columns: 1fr 1fr;
+      }
+      .values {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 140px 0 80px; }
+      .header-inner { padding: 14px 16px; }
+      .logo { font-size: 22px; }
+      .logo-sub { display: none; }
+      .nav { gap: 12px; }
+      .service-grid,
+      .voices-grid,
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .container { padding: 0 20px; }
+      .btn { padding: 14px 28px; font-size: 13px; }
+      .form-submit .btn { min-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#top" class="logo">
+      Lim
+      <span class="logo-sub">Inc.</span>
+    </a>
+    <nav class="nav">
+      <a href="#about">About</a>
+      <a href="#service">Service</a>
+      <a href="#works">Works</a>
+      <a href="#company">Company</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+      <button class="nav-toggle" aria-label="メニュー">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <span class="hero-badge">LIM INC.</span>
+    <h1>仕組みで、<br><span class="accent">未来をひらく。</span></h1>
+    <p class="lead">
+      動画編集スクール × Webマーケティングで、<br>
+      個人とブランドの「一歩先」を共創する。<br>
+      私たちは、学びと仕組み化を通じて、<br>
+      あなたの可能性を最大化します。
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">
+        お問い合わせ
+        <span class="arrow">→</span>
+      </a>
+      <a href="#service" class="btn btn-secondary">
+        サービスを見る
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about" id="about">
+  <div class="container">
+    <span class="section-label">About</span>
+    <h2 class="section-title">私たちについて</h2>
+    <div class="about-quote">
+      <p>"Lift up your possibility."</p>
+      <p class="jp">学びと仕組みで、人生の選択肢を増やす。</p>
+    </div>
+    <div class="values">
+      <div class="value-card">
+        <div class="value-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+        </div>
+        <span class="value-num">01</span>
+        <h3 class="value-title">誠実 / Sincerity</h3>
+        <p class="value-desc">受講生・お客様一人ひとりに、嘘のないアドバイスと、結果にコミットした伴走を約束します。</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+        <span class="value-num">02</span>
+        <h3 class="value-title">仕組み化 / System</h3>
+        <p class="value-desc">再現性のある「仕組み」を設計し、属人化しない成果と、長く続く成長基盤をご提供します。</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <span class="value-num">03</span>
+        <h3 class="value-title">伴走 / Partnership</h3>
+        <p class="value-desc">納品して終わりではなく、目標達成までずっと一緒に。チームのように寄り添うパートナーです。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICE ===== -->
+<section class="service" id="service">
+  <div class="container">
+    <span class="section-label">Service</span>
+    <h2 class="section-title">事業内容</h2>
+    <p class="section-desc">
+      動画編集スクール、Webマーケティング支援、経営コンサル。<br>
+      3つの事業で、個人と企業の成長を多角的にサポートします。
+    </p>
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="service-card-num">01</div>
+        <div class="service-card-en">SCHOOL</div>
+        <h3>動画編集スクール</h3>
+        <p>未経験から月収プラス5〜30万円の副業収入を目指す、伴走型オンラインスクール。SNS動画・YouTube・広告動画まで実案件ベースで学べます。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card-num">02</div>
+        <div class="service-card-en">MARKETING</div>
+        <h3>Webマーケティング支援</h3>
+        <p>SNS運用代行・LP制作・広告運用・LINE構築まで一気通貫。ブランド設計から数値改善まで、現場感覚で支援します。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card-num">03</div>
+        <div class="service-card-en">CONSULTING</div>
+        <h3>経営・事業コンサル</h3>
+        <p>個人起業家から中小企業まで、収益構造の見直し、事業ロードマップ設計、組織化支援。「次の一手」を共に描きます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICE DETAIL ===== -->
+<section class="service-detail">
+  <div class="container">
+    <span class="section-label">Service Detail</span>
+    <h2 class="section-title">サービス詳細</h2>
+    <p class="section-desc">
+      各サービスについて、対象・特徴・流れを詳しくご紹介します。
+    </p>
+
+    <!-- Detail 01 -->
+    <div class="detail-block">
+      <div class="detail-side">
+        <span class="detail-num">— 01 / SCHOOL</span>
+        <h3>動画編集<br>スクール</h3>
+        <p class="detail-tagline">
+          副業から始める、新しい収入源。<br>
+          実案件直結型のカリキュラムで、<br>
+          学びながら稼げるスクールです。
+        </p>
+      </div>
+      <div class="detail-content">
+        <div class="detail-row">
+          <div class="detail-row-label">FOR — こんな方へ</div>
+          <div class="detail-row-text">
+            <ul>
+              <li>未経験から動画編集スキルを身につけたい方</li>
+              <li>副業で月5〜30万円の収入を目指したい方</li>
+              <li>SNS発信・YouTube運用に挑戦したいクリエイター</li>
+            </ul>
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-row-label">FEATURE — 特徴</div>
+          <div class="detail-row-text">
+            実案件ベースのカリキュラム／月1回の個別コンサル／案件獲得サポート／添削無制限／コミュニティ参加権付き。
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-row-label">FLOW — 受講の流れ</div>
+          <div class="detail-row-text">
+            無料相談 → ヒアリング → プラン提案 → 受講開始 → 6ヶ月の伴走サポート → 卒業後もコミュニティで継続支援
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail 02 -->
+    <div class="detail-block">
+      <div class="detail-side">
+        <span class="detail-num">— 02 / MARKETING</span>
+        <h3>Webマーケティング<br>支援</h3>
+        <p class="detail-tagline">
+          ブランドを「届ける」仕組みを設計。<br>
+          発信・集客・成約までを一貫して<br>
+          ご支援します。
+        </p>
+      </div>
+      <div class="detail-content">
+        <div class="detail-row">
+          <div class="detail-row-label">FOR — こんな方へ</div>
+          <div class="detail-row-text">
+            <ul>
+              <li>SNS運用を任せたい個人事業主・経営者</li>
+              <li>LP・広告・LINEを統合したい店舗・スクール運営者</li>
+              <li>新規事業のマーケティング戦略から委託したい企業</li>
+            </ul>
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-row-label">FEATURE — 特徴</div>
+          <div class="detail-row-text">
+            戦略設計から運用まで一気通貫／月次レポート＆改善提案／クリエイティブ・コピー・運用を内製でカバー／少数精鋭の専任体制。
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-row-label">FLOW — 支援の流れ</div>
+          <div class="detail-row-text">
+            初回ヒアリング → 戦略設計＆お見積もり → ご契約 → キックオフ → 運用開始 → 月次MTGで改善サイクル
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail 03 -->
+    <div class="detail-block">
+      <div class="detail-side">
+        <span class="detail-num">— 03 / CONSULTING</span>
+        <h3>経営・事業<br>コンサル</h3>
+        <p class="detail-tagline">
+          数字と現場感覚の両輪で、<br>
+          「次の一手」を共に描く。<br>
+          経営者の伴走パートナーです。
+        </p>
+      </div>
+      <div class="detail-content">
+        <div class="detail-row">
+          <div class="detail-row-label">FOR — こんな方へ</div>
+          <div class="detail-row-text">
+            <ul>
+              <li>個人事業主から法人化を目指す経営者</li>
+              <li>売上は立っているが利益構造を見直したい中小企業</li>
+              <li>新規事業・組織化を進めたいスタートアップ</li>
+            </ul>
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-row-label">FEATURE — 特徴</div>
+          <div class="detail-row-text">
+            月次面談＋随時チャット相談／収益構造分析／ロードマップ作成／採用・組織設計支援／必要に応じてマーケ・編集チーム連携。
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-row-label">FLOW — 支援の流れ</div>
+          <div class="detail-row-text">
+            無料相談 → 現状ヒアリング → ご提案 → ご契約 → 月1〜2回の定例ミーティングで伴走
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WORKS ===== -->
+<section class="works" id="works">
+  <div class="container">
+    <span class="section-label">Works</span>
+    <h2 class="section-title">実績・お客様の声</h2>
+    <p class="section-desc">
+      数字とお客様の声で、私たちの取り組みをお伝えします。
+    </p>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">300<span class="unit">名+</span></div>
+        <div class="stat-label">スクール卒業生</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">120<span class="unit">社+</span></div>
+        <div class="stat-label">マーケティング支援実績</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">92<span class="unit">%</span></div>
+        <div class="stat-label">継続契約率</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">87<span class="unit">%</span></div>
+        <div class="stat-label">月収目標達成率</div>
+      </div>
+    </div>
+
+    <div class="voices-grid">
+      <div class="voice-card">
+        <div class="voice-quote">"</div>
+        <p class="voice-text">未経験から3ヶ月で月15万円の副業収入を達成。担当の方が一緒に案件獲得まで伴走してくれたのが本当に心強かったです。</p>
+        <div class="voice-meta">
+          <div class="voice-avatar">A</div>
+          <div class="voice-info">
+            <strong>A.K. 様</strong>
+            動画編集スクール受講生 / 30代
+          </div>
+        </div>
+      </div>
+      <div class="voice-card">
+        <div class="voice-quote">"</div>
+        <p class="voice-text">SNS運用を丸ごとお任せして、半年で問い合わせ数が4倍に。数字だけでなく、ブランドの空気感まで丁寧に作ってくださいました。</p>
+        <div class="voice-meta">
+          <div class="voice-avatar">M</div>
+          <div class="voice-info">
+            <strong>M.S. 様</strong>
+            美容サロン経営 / 40代
+          </div>
+        </div>
+      </div>
+      <div class="voice-card">
+        <div class="voice-quote">"</div>
+        <p class="voice-text">経営の壁打ち相手として、毎月のミーティングが本当に貴重な時間です。数字と感覚の両方で話してくれるのが心強い。</p>
+        <div class="voice-meta">
+          <div class="voice-avatar">T</div>
+          <div class="voice-info">
+            <strong>T.H. 様</strong>
+            EC事業経営 / 30代
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMPANY ===== -->
+<section class="company" id="company">
+  <div class="container">
+    <span class="section-label">Company</span>
+    <h2 class="section-title">会社概要</h2>
+    <p class="section-desc">
+      会社情報・所在地のご案内です。
+    </p>
+    <div class="company-grid">
+      <table class="info-table">
+        <tr>
+          <th>会社名</th>
+          <td>株式会社Lim<br><span style="font-size:12px;color:var(--text-muted);">Lim Inc.</span></td>
+        </tr>
+        <tr>
+          <th>所在地</th>
+          <td>〒160-0023<br>東京都新宿区西新宿3丁目3-13<br>水間ビル6階</td>
+        </tr>
+        <tr>
+          <th>事業内容</th>
+          <td>
+            ・動画編集スクールの運営<br>
+            ・Webマーケティング支援<br>
+            ・経営・事業コンサルティング
+          </td>
+        </tr>
+        <tr>
+          <th>連絡先</th>
+          <td>本ページのお問い合わせフォームよりご連絡ください</td>
+        </tr>
+      </table>
+      <div class="map-wrap">
+        <iframe
+          src="https://www.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E8%A5%BF%E6%96%B0%E5%AE%BF3%E4%B8%81%E7%9B%AE3-13&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="株式会社Lim 所在地マップ">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact" id="contact">
+  <div class="container">
+    <span class="section-label">Contact</span>
+    <h2 class="section-title">お問い合わせ</h2>
+    <p class="section-desc">
+      ご相談・お見積もり・取材依頼など、<br>
+      お気軽にお問い合わせください。
+    </p>
+    <form class="contact-form" onsubmit="event.preventDefault(); alert('お問い合わせありがとうございます。\n（このフォームはデモ用です。実装時にメール送信を組み込みます）');">
+      <div class="form-group">
+        <label>お名前 <span class="req">必須</span></label>
+        <input type="text" name="name" required placeholder="山田 花子">
+      </div>
+      <div class="form-group">
+        <label>メールアドレス <span class="req">必須</span></label>
+        <input type="email" name="email" required placeholder="example@email.com">
+      </div>
+      <div class="form-group">
+        <label>お問い合わせ種別</label>
+        <select name="category">
+          <option>動画編集スクールについて</option>
+          <option>Webマーケティング支援について</option>
+          <option>経営・事業コンサルについて</option>
+          <option>取材・メディアのご依頼</option>
+          <option>その他</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>お問い合わせ内容 <span class="req">必須</span></label>
+        <textarea name="message" required placeholder="お問い合わせ内容をご記入ください"></textarea>
+      </div>
+      <div class="form-submit">
+        <button type="submit" class="btn btn-primary">
+          送信する
+          <span class="arrow">→</span>
+        </button>
+        <p class="form-note">通常、2営業日以内にご返信いたします。</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-info">
+      <div class="footer-logo">Lim Inc.</div>
+      <p>
+        〒160-0023<br>
+        東京都新宿区西新宿3丁目3-13 水間ビル6階<br><br>
+        学びと仕組みで、人生の選択肢を増やす。
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>SERVICE</h4>
+      <ul>
+        <li><a href="#service">動画編集スクール</a></li>
+        <li><a href="#service">Webマーケティング</a></li>
+        <li><a href="#service">経営コンサル</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>COMPANY</h4>
+      <ul>
+        <li><a href="#about">私たちについて</a></li>
+        <li><a href="#works">実績・お客様の声</a></li>
+        <li><a href="#company">会社概要</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Lim Inc. All Rights Reserved.
+  </div>
+</footer>
+
+</body>
+</html>
